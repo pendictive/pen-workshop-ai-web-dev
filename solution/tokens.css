@@ -1,0 +1,153 @@
+/* ========================================
+   Design Tokens
+   All visual values as CSS custom properties.
+   Light theme on :root, dark overrides on [data-theme="dark"].
+   ======================================== */
+
+:root {
+  /* --------------------------------------------------
+     Color: Primary (Blue)
+     -------------------------------------------------- */
+  --color-primary-50:  hsl(214, 100%, 97%);
+  --color-primary-100: hsl(214, 95%, 93%);
+  --color-primary-200: hsl(213, 97%, 87%);
+  --color-primary-300: hsl(212, 96%, 78%);
+  --color-primary-400: hsl(213, 94%, 68%);
+  --color-primary-500: hsl(217, 91%, 60%);
+  --color-primary-600: hsl(221, 83%, 53%);
+  --color-primary-700: hsl(224, 76%, 48%);
+  --color-primary-800: hsl(226, 71%, 40%);
+  --color-primary-900: hsl(224, 64%, 33%);
+
+  /* --------------------------------------------------
+     Color: Neutral (Gray)
+     -------------------------------------------------- */
+  --color-neutral-50:  hsl(210, 40%, 98%);
+  --color-neutral-100: hsl(210, 40%, 96%);
+  --color-neutral-200: hsl(214, 32%, 91%);
+  --color-neutral-300: hsl(213, 27%, 84%);
+  --color-neutral-400: hsl(215, 20%, 65%);
+  --color-neutral-500: hsl(215, 16%, 47%);
+  --color-neutral-600: hsl(215, 19%, 35%);
+  --color-neutral-700: hsl(215, 25%, 27%);
+  --color-neutral-800: hsl(217, 33%, 17%);
+  --color-neutral-900: hsl(222, 47%, 11%);
+
+  /* --------------------------------------------------
+     Color: Accent (Amber)
+     -------------------------------------------------- */
+  --color-accent-50:  hsl(48, 100%, 96%);
+  --color-accent-100: hsl(48, 96%, 89%);
+  --color-accent-200: hsl(48, 97%, 77%);
+  --color-accent-300: hsl(46, 97%, 65%);
+  --color-accent-400: hsl(43, 96%, 56%);
+  --color-accent-500: hsl(38, 92%, 50%);
+  --color-accent-600: hsl(32, 95%, 44%);
+  --color-accent-700: hsl(26, 90%, 37%);
+  --color-accent-800: hsl(23, 83%, 31%);
+  --color-accent-900: hsl(22, 78%, 26%);
+
+  /* --------------------------------------------------
+     Color: Semantic
+     -------------------------------------------------- */
+  --color-success: hsl(142, 71%, 45%);
+  --color-error:   hsl(0, 84%, 60%);
+  --color-warning: hsl(38, 92%, 50%);
+
+  /* --------------------------------------------------
+     Spacing (8px base unit)
+     -------------------------------------------------- */
+  --space-1:  0.25rem;  /* 4px  */
+  --space-2:  0.5rem;   /* 8px  */
+  --space-3:  0.75rem;  /* 12px */
+  --space-4:  1rem;     /* 16px */
+  --space-6:  1.5rem;   /* 24px */
+  --space-8:  2rem;     /* 32px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-24: 6rem;     /* 96px */
+
+  /* --------------------------------------------------
+     Typography
+     -------------------------------------------------- */
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --text-xs:   0.75rem;   /* 12px */
+  --text-sm:   0.875rem;  /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg:   1.125rem;  /* 18px */
+  --text-xl:   1.25rem;   /* 20px */
+  --text-2xl:  1.5rem;    /* 24px */
+  --text-3xl:  1.875rem;  /* 30px */
+  --text-4xl:  2.25rem;   /* 36px */
+  --text-5xl:  3rem;      /* 48px */
+  --text-6xl:  3.75rem;   /* 60px */
+
+  --font-normal:   400;
+  --font-medium:   500;
+  --font-semibold: 600;
+  --font-bold:     700;
+
+  --leading-tight:   1.25;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.75;
+
+  /* --------------------------------------------------
+     Borders & Radius
+     -------------------------------------------------- */
+  --radius-sm:   0.25rem;
+  --radius-md:   0.5rem;
+  --radius-lg:   1rem;
+  --radius-xl:   1.5rem;
+  --radius-full: 9999px;
+  --border-width: 1px;
+
+  /* --------------------------------------------------
+     Shadows
+     -------------------------------------------------- */
+  --shadow-sm:  0 1px 2px 0 hsl(0 0% 0% / 0.05);
+  --shadow-md:  0 4px 6px -1px hsl(0 0% 0% / 0.1), 0 2px 4px -2px hsl(0 0% 0% / 0.1);
+  --shadow-lg:  0 10px 15px -3px hsl(0 0% 0% / 0.1), 0 4px 6px -4px hsl(0 0% 0% / 0.1);
+  --shadow-xl:  0 20px 25px -5px hsl(0 0% 0% / 0.1), 0 8px 10px -6px hsl(0 0% 0% / 0.1);
+
+  /* --------------------------------------------------
+     Breakpoints (for reference -- used in media queries)
+     -------------------------------------------------- */
+  --bp-sm:  640px;
+  --bp-md:  768px;
+  --bp-lg:  1024px;
+  --bp-xl:  1280px;
+
+  /* --------------------------------------------------
+     Semantic Theme Aliases (Light Theme - Default)
+     -------------------------------------------------- */
+  --bg-primary:    hsl(0, 0%, 100%);
+  --bg-secondary:  var(--color-neutral-50);
+  --bg-tertiary:   var(--color-neutral-100);
+
+  --text-primary:   var(--color-neutral-900);
+  --text-secondary: var(--color-neutral-600);
+  --text-tertiary:  var(--color-neutral-400);
+
+  --border-color: var(--color-neutral-200);
+}
+
+/* --------------------------------------------------
+   Dark Theme Overrides
+   -------------------------------------------------- */
+[data-theme="dark"] {
+  --bg-primary:    var(--color-neutral-900);
+  --bg-secondary:  var(--color-neutral-800);
+  --bg-tertiary:   var(--color-neutral-700);
+
+  --text-primary:   var(--color-neutral-50);
+  --text-secondary: var(--color-neutral-400);
+  --text-tertiary:  var(--color-neutral-500);
+
+  --border-color: var(--color-neutral-700);
+
+  --shadow-sm:  0 1px 2px 0 hsl(0 0% 0% / 0.2);
+  --shadow-md:  0 4px 6px -1px hsl(0 0% 0% / 0.3), 0 2px 4px -2px hsl(0 0% 0% / 0.2);
+  --shadow-lg:  0 10px 15px -3px hsl(0 0% 0% / 0.3), 0 4px 6px -4px hsl(0 0% 0% / 0.2);
+  --shadow-xl:  0 20px 25px -5px hsl(0 0% 0% / 0.3), 0 8px 10px -6px hsl(0 0% 0% / 0.2);
+}
