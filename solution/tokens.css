@@ -122,7 +122,7 @@
   /* --------------------------------------------------
      Semantic Theme Aliases (Light Theme - Default)
      -------------------------------------------------- */
-  --bg-primary:    hsl(0, 0%, 100%);
+  --bg-primary:    var(--color-white);
   --bg-secondary:  var(--color-neutral-50);
   --bg-tertiary:   var(--color-neutral-100);
 

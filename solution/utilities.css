@@ -155,7 +155,7 @@
   clip: auto;
   white-space: normal;
   background: var(--color-primary-600);
-  color: white;
+  color: var(--text-on-color);
   font-weight: var(--font-semibold);
   z-index: 9999;
 }
