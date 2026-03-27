@@ -18,10 +18,12 @@
       : 'light';
   }
 
-  /* Apply theme to the document and update the toggle button */
-  function setTheme(theme) {
+  /* Apply theme to the document and update the toggle button.
+     When persist is true the choice is saved to localStorage;
+     when false the theme is applied without storing it so the
+     OS-preference change listener can still take effect. */
+  function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem(STORAGE_KEY, theme);
 
     /* Update button icon */
     var btn = document.querySelector('.nav__theme-toggle');
@@ -35,8 +37,16 @@
     }
   }
 
-  /* Apply on page load (before paint when possible) */
-  setTheme(getThemePreference());
+  /* Apply theme AND persist the user's explicit choice */
+  function setTheme(theme) {
+    localStorage.setItem(STORAGE_KEY, theme);
+    applyTheme(theme);
+  }
+
+  /* Apply on page load (before paint when possible).
+     Uses applyTheme so we don't write to localStorage when
+     the value came from the OS preference. */
+  applyTheme(getThemePreference());
 
   /* Wire up the toggle button */
   document.addEventListener('DOMContentLoaded', function () {
@@ -44,7 +54,7 @@
     if (!btn) return;
 
     /* Re-apply so button text is correct after DOM is ready */
-    setTheme(getThemePreference());
+    applyTheme(getThemePreference());
 
     btn.addEventListener('click', function () {
       var current = document.documentElement.getAttribute('data-theme');
@@ -58,7 +68,7 @@
     .addEventListener('change', function (e) {
       /* Only follow OS if user hasn't manually toggled */
       if (!localStorage.getItem(STORAGE_KEY)) {
-        setTheme(e.matches ? 'dark' : 'light');
+        applyTheme(e.matches ? 'dark' : 'light');
       }
     });
 })();

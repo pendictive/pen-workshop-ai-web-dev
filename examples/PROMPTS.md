@@ -73,9 +73,12 @@ HTML structure:
   - .feature-card__description: One-sentence description
 
 Feature content:
-1. ⚡ "Real-time Sync" -- "Changes propagate instantly across all connected tools."
-2. 🔒 "Enterprise Security" -- "SOC 2 certified with end-to-end encryption."
-3. 📊 "Smart Analytics" -- "Track team velocity and delivery predictions."
+1. ⚡ "Real-time Sync" -- "Changes propagate instantly across all connected tools and team members."
+2. 🔒 "Enterprise Security" -- "SOC 2 certified with end-to-end encryption and SSO support."
+3. 📊 "Smart Analytics" -- "Track team velocity, bottlenecks, and delivery predictions."
+4. 🔌 "200+ Integrations" -- "Connect with GitHub, Slack, Jira, Figma, and every tool you love."
+5. 🤖 "AI Automation" -- "Automate repetitive tasks with intelligent workflow triggers."
+6. 🌍 "Global CDN" -- "Lightning-fast performance with edge nodes on every continent."
 
 CSS requirements:
 - 3 columns on desktop (1024px+), 2 on tablet (640px+), 1 on mobile

@@ -82,7 +82,7 @@ Every component must:
 ## Code Quality
 
 - No inline styles
-- No `!important` (except in reduced-motion media query)
+- No `!important`
 - No JavaScript for layout
 - 2-space indentation
 - Comments for non-obvious logic only

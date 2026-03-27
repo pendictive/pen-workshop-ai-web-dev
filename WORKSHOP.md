@@ -197,7 +197,7 @@ Or manually create/edit `.claude/settings.local.json`:
   "mcpServers": {
     "playwright": {
       "command": "npx",
-      "args": ["@anthropic-ai/mcp-playwright@latest"]
+      "args": ["@playwright/mcp@latest"]
     }
   }
 }
@@ -265,7 +265,7 @@ With a well-written `CLAUDE.md`, Claude Code will:
 
 Delete whatever `/init` generated. We're writing this from scratch. Create a `CLAUDE.md` with the following content:
 
-```markdown
+````markdown
 # AI Landing Page -- Project Guidelines
 
 ## Project Overview
@@ -383,7 +383,7 @@ The page consists of these sections in order:
 - No JavaScript for layout (CSS only)
 - Comments for non-obvious logic only
 - Format: 2-space indentation
-```
+````
 
 Ask Claude to create this file:
 

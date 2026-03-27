@@ -3,13 +3,18 @@
     "allow": [
       "Bash(npx playwright*)",
       "Bash(open *)",
+      "Bash(python3 *)",
       "mcp__playwright__*"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git push *)"
     ]
   },
   "mcpServers": {
     "playwright": {
       "command": "npx",
-      "args": ["@anthropic-ai/mcp-playwright@latest"]
+      "args": ["@playwright/mcp@latest"]
     }
   }
 }

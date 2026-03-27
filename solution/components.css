@@ -30,7 +30,7 @@
 
 .btn--primary {
   background: var(--color-primary-600);
-  color: white;
+  color: var(--text-on-color);
 }
 
 .btn--primary:hover {
@@ -48,12 +48,16 @@
 }
 
 .btn--inverse {
-  background: white;
+  background: var(--color-white);
   color: var(--color-primary-700);
 }
 
 .btn--inverse:hover {
   background: var(--color-neutral-100);
+}
+
+.btn--inverse:focus-visible {
+  outline-color: var(--color-white);
 }
 
 .btn--lg {
@@ -70,13 +74,17 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: hsl(0 0% 100% / 0.8);
-  backdrop-filter: blur(12px);
+  background: var(--bg-primary);
   border-bottom: var(--border-width) solid var(--border-color);
 }
 
-[data-theme="dark"] .nav {
-  background: hsl(222 47% 11% / 0.8);
+/* Use translucent background + blur when supported */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .nav {
+    background: var(--bg-nav-overlay);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
 }
 
 .nav__container {
@@ -237,7 +245,7 @@
   position: relative;
 }
 
-/* Dividers between stats */
+/* Dividers between stats -- hidden on small screens where stats may wrap */
 .hero__stat + .hero__stat::before {
   content: "";
   position: absolute;
@@ -247,6 +255,13 @@
   width: var(--border-width);
   height: 2rem;
   background: var(--border-color);
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .hero__stat + .hero__stat::before {
+    display: block;
+  }
 }
 
 .hero__stat-value {
@@ -443,6 +458,7 @@
   grid-template-columns: 1fr;
   gap: var(--space-8);
   margin-top: var(--space-12);
+  padding-top: var(--space-4);
   align-items: start;
 }
 
@@ -606,6 +622,10 @@
 
 .cta-banner__link:hover {
   opacity: 1;
+}
+
+.cta-banner__link:focus-visible {
+  outline-color: var(--color-white);
 }
 
 
